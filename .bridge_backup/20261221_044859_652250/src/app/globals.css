@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* ==========================================================================
+   TANTUBAYA — Global CSS foundation
+   --------------------------------------------------------------------------
+   Order of concerns:
+   1. Design tokens        -> src/styles/tokens.css (imported above)
+   2. Reset & box sizing
+   3. Typography defaults
+   4. Square-corner policy
+   5. Media defaults
+   6. Focus & accessibility
+   7. Reduced motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Reset & box sizing
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--border);
+  border-radius: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  height: 100%;
+  color-scheme: light;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--track-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video,
+canvas,
+picture,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  cursor: pointer;
+  appearance: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-default);
+  margin: 0;
+}
+
+::selection {
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+}
+
+/* --------------------------------------------------------------------------
+   2. Typography defaults
+   Editorial serif for brand/headings; sans for body and UI.
+   -------------------------------------------------------------------------- */
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+.text-display,
+h1 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h2 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-heading);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-section);
+  letter-spacing: var(--track-section);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h4 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-subhead);
+  font-weight: 500;
+}
+
+small,
+.caption {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-caption);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   3. Square-corner policy
+   -------------------------------------------------------------------------- */
+/* Geometry is square by default (see reset above).
+   Use `rounded-none` explicitly when intent must be obvious. */
+
+/* --------------------------------------------------------------------------
+   4. Responsive image defaults
+   -------------------------------------------------------------------------- */
+img,
+video {
+  height: auto;
+}
+
+/* Product imagery is always square (1:1). */
+.aspect-product {
+  aspect-ratio: var(--ratio-square);
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   5. Accessible focus states
+   -------------------------------------------------------------------------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--border-width-strong) solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Skip link helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* --------------------------------------------------------------------------
+   6. Reduced-motion accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

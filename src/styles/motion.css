@@ -1,0 +1,191 @@
+/* ==========================================================================
+   TANTUBAYA — Motion foundation
+   --------------------------------------------------------------------------
+   Principles: subtle, smooth, purposeful, premium, performance-conscious.
+   Animate only compositor-friendly properties (opacity, transform).
+   No animation library is used or required.
+
+   Usage
+   - `.motion-reveal` + `.is-visible` for entrance reveals
+   - `.motion-fade` for simple opacity transitions
+   - `.motion-lift` for restrained hover lifts
+   ========================================================================== */
+
+/* Default interactive transition ------------------------------------------------ */
+.transition-base {
+  transition-property:
+    color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-standard);
+}
+
+.transition-fast {
+  transition-property:
+    color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.transition-slow {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* Featured collection and product card interactions --------------------------- */
+.collection-image {
+  transition: transform var(--duration-slow) var(--ease-entrance);
+}
+
+.collection-action {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.collection-arrow {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.product-card-image {
+  transition: transform var(--duration-slow) var(--ease-entrance);
+}
+
+.product-card-action {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.product-card-arrow {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card:hover .collection-image,
+  .collection-card:focus-visible .collection-image {
+    transform: scale(1.02);
+  }
+
+  .collection-card:hover .collection-action,
+  .collection-card:focus-visible .collection-action {
+    color: var(--brand);
+  }
+
+  .collection-card:hover .collection-arrow,
+  .collection-card:focus-visible .collection-arrow {
+    transform: translateX(3px);
+  }
+
+  .product-card-link:hover .product-card-image,
+  .product-card-link:focus-visible .product-card-image {
+    transform: scale(1.02);
+  }
+
+  .product-card-link:hover .product-card-action,
+  .product-card-link:focus-visible .product-card-action {
+    color: var(--brand);
+  }
+
+  .product-card-link:hover .product-card-arrow,
+  .product-card-link:focus-visible .product-card-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* Entrance reveal --------------------------------------------------------------- */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-entrance);
+  will-change: opacity, transform;
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Stagger helpers — combine with `.motion-reveal` */
+.motion-stagger-1 { transition-delay: calc(var(--motion-stagger) * 1); }
+.motion-stagger-2 { transition-delay: calc(var(--motion-stagger) * 2); }
+.motion-stagger-3 { transition-delay: calc(var(--motion-stagger) * 3); }
+.motion-stagger-4 { transition-delay: calc(var(--motion-stagger) * 4); }
+.motion-stagger-5 { transition-delay: calc(var(--motion-stagger) * 5); }
+
+/* Fade ------------------------------------------------------------------------ */
+.motion-fade {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.motion-fade.is-visible {
+  opacity: 1;
+}
+
+/* Restrained hover lift -------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .motion-lift {
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  .motion-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Page-level keyframes --------------------------------------------------------- */
+@keyframes tantubaya-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tantubaya-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: tantubaya-fade-in var(--duration-slow) var(--ease-entrance) both;
+}
+
+.animate-rise {
+  animation: tantubaya-rise var(--duration-slow) var(--ease-entrance) both;
+}
+
+/* Reduced motion — collapse all motion ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal,
+  .motion-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .motion-lift {
+    transition: none;
+  }
+
+  .motion-lift:hover {
+    transform: none;
+  }
+
+  .animate-fade-in,
+  .animate-rise {
+    animation: none;
+  }
+
+  .collection-image,
+  .collection-action,
+  .collection-arrow,
+  .product-card-image,
+  .product-card-action,
+  .product-card-arrow {
+    transition: none;
+  }
+}
